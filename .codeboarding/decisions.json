@@ -5,6 +5,15 @@
       "action": "discarded",
       "by": "ivanmilevtues",
       "at": "2026-12-18T12:30:00.701Z"
+    },
+    "CodeBoarding/spring-petclinic#9:remove-comment-trigger": {
+      "action": "issue",
+      "by": "ivanmilevtues",
+      "at": "2026-12-18T12:30:04.303Z",
+      "issue": {
+        "number": 13,
+        "url": "https://github.com/CodeBoarding/spring-petclinic/issues/13"
+      }
     }
   }
 }
