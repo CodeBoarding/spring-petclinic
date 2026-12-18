@@ -21,10 +21,9 @@ jobs:
       pull-requests: read   # which pull requests merged
       id-token: write       # the hosted tier
     steps:
-      # Briefing Beta test: CodeBoarding-action PR #207 at c9f318f0b06ec442330aae45f752f17dcc812308, and the staging review service.
-      - uses: CodeBoarding/CodeBoarding-action@c9f318f0b06ec442330aae45f752f17dcc812308
+      # Briefing Beta test: CodeBoarding-action PR #207 at 57dc2307819c10c56848af1fc3dd8e1f8b4c208c, and the staging review service.
+      - uses: CodeBoarding/CodeBoarding-action@57dc2307819c10c56848af1fc3dd8e1f8b4c208c
         with:
           mode: sync
           llm: hosted
           review_guide_url: https://grui7mcfjbptmq5e5ymwsxji4e0bplap.lambda-url.us-east-1.on.aws/
-          problem_history: 'true'
