@@ -22,7 +22,7 @@ jobs:
       id-token: write       # the hosted tier
     steps:
       # Briefing Beta test: CodeBoarding-action PR #207 at 57dc2307819c10c56848af1fc3dd8e1f8b4c208c, and the staging review service.
-      - uses: CodeBoarding/CodeBoarding-action@57dc2307819c10c56848af1fc3dd8e1f8b4c208c
+      - uses: CodeBoarding/CodeBoarding-action@8804bda9a303f232e54c8fe7079298c47c0a061f
         with:
           mode: sync
           llm: hosted
