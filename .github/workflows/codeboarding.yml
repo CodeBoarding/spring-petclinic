@@ -23,8 +23,8 @@ jobs:
       actions: read         # an earlier run's analysis
     if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     steps:
-      # Briefing Beta test: CodeBoarding-action PR #207 at c9f318f0b06ec442330aae45f752f17dcc812308, and the staging review service.
-      - uses: CodeBoarding/CodeBoarding-action@c9f318f0b06ec442330aae45f752f17dcc812308
+      # Briefing Beta test: CodeBoarding-action PR #207 at 57dc2307819c10c56848af1fc3dd8e1f8b4c208c, and the staging review service.
+      - uses: CodeBoarding/CodeBoarding-action@57dc2307819c10c56848af1fc3dd8e1f8b4c208c
         with:
           mode: review
           llm: hosted
