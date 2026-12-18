@@ -3,15 +3,12 @@ name: CodeBoarding review
 on:
   pull_request:
     types: [opened, reopened, ready_for_review, synchronize]
-  issue_comment:
-    types: [created]
 
-# No workflow-level permissions: each job requests only what it needs (least
-# privilege), so the default token starts with none.
+# Each job asks for only what it needs.
 permissions: {}
 
 concurrency:
-  group: codeboarding-${{ github.event.pull_request.number || github.event.issue.number }}
+  group: codeboarding-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
@@ -19,20 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: read        # check out the repo + read the committed baseline (no writes in review mode)
-      pull-requests: write  # post the architecture-diff PR comment
-      issues: write         # the /codeboarding issue_comment trigger + comment API
-      id-token: write       # mint a GitHub OIDC token for the free hosted tier (write is the only level for id-token)
-      actions: read         # let a repeat review download the analysis an earlier run published, instead of re-deriving the whole PR
-    if: >
-      (github.event_name == 'pull_request' &&
-       github.event.pull_request.draft == false &&
-       github.event.pull_request.head.repo.full_name == github.repository) ||
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request != null &&
-       startsWith(github.event.comment.body, '/codeboarding') &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+      contents: read
+      pull-requests: write  # the review comment
+      issues: write         # the comment API
+      id-token: write       # the hosted tier
+      actions: read         # an earlier run's analysis
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
     steps:
-      - uses: CodeBoarding/CodeBoarding-action@v1
+      # Briefing Beta test: CodeBoarding-action PR #207 at abbed1b59d47d3988efbaf001c26ce5f5588df3e, and the staging review service.
+      - uses: CodeBoarding/CodeBoarding-action@abbed1b59d47d3988efbaf001c26ce5f5588df3e
         with:
           mode: review
           llm: hosted
+          review_guide_url: https://grui7mcfjbptmq5e5ymwsxji4e0bplap.lambda-url.us-east-1.on.aws/
